@@ -1,3 +1,5 @@
+## Upload image
+
 > Duplicated image will be ignored and merge it tags, return existing image id
 
 ### /m/buffer
