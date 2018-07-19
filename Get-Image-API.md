@@ -1,5 +1,3 @@
-## Get an image with imageId
-
 ### /w/:imageId
 
 > Get an image with ImageId, if the image does not exist, return white background 404 picture  
