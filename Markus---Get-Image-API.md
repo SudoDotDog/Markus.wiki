@@ -1,5 +1,3 @@
-# Markus - Get Image API
-
 ## Get an image with imageId
 
 ### /w/:imageId
