@@ -1,12 +1,10 @@
-# Markus - Admin Testing API
-
 > These API only can be called during config.isDebug == true
 
 ## Admin
 
 ### /list
 
-> List **ALL** image in database
+> List **ALL** image in the database
 
 -   Method: POST
 -   Path: [Domain]/list
