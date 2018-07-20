@@ -2,7 +2,7 @@
 
 > Duplicated image will be ignored and merge it tags, return existing image id
 
-### /m/buffer
+### POST /m/buffer
 
 > Upload image with image binary buffer
 
@@ -11,7 +11,7 @@
 -   Request: Object (formData)
     -   image: Binary, [Image]
     -   tags: string[], [Image tag list]
-    -   key: string, [Upload key]
+    -   key: string, If use default validator [Key]
 -   Succeed Response: Object (JSON)
     -   status: String, "SUCCEED"
     -   data: Object (JSON),
@@ -24,6 +24,7 @@
         -   message: String, [Error message]
 
 ```javascript
+// Example for /m/buffer
 // Use jquery
 let formData = new FormData();
 let image = $("#file").prop("files")[0];
@@ -44,7 +45,7 @@ $.ajax({
 });
 ```
 
-### /m/base64
+### POST /m/base64
 
 > Upload image with base64 encoded image
 
@@ -53,7 +54,9 @@ $.ajax({
 -   Request: Object (JSON)
     -   image: String, [Image base64 code, **start with base64**]
     -   tags: string[], [Image tag list]
-    -   key: string, [Upload key]
+    -   key: string, If use default validator [Key]
+    -   original: string? Optional [Upload file original name]
+        -   If original name not given, Markus will use "N/A" instead
 -   Succeed Response: Object (JSON)
     -   status: String, "SUCCEED"
     -   data: Object (JSON),
@@ -66,6 +69,7 @@ $.ajax({
         -   message: String, [Error message]
 
 ```javascript
+// Example for /m/base64
 // Use jquery
 $.ajax({
     type: "POST",
@@ -74,6 +78,7 @@ $.ajax({
         image: 'base64....',
         tags: ['tags'],
         key: 'key',
+        original?: 'some.jpg',
     },
 }).then(function (msg) {
     // Do something
