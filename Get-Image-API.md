@@ -24,13 +24,13 @@
 -   Response: [Binary Image]
 
 ```html
-<!-- Example for /w/:imageId -->
+<!-- Example for /b/:imageId -->
 <img src="https://yourdomain.com/b/1a2b3c4d5e6f7g8h9i0j"> 
 ```
 
 ## Get image list with a tag name
 
-### /tag
+### POST /tag
 
 > Get image list with a tag name
 
@@ -55,6 +55,7 @@
         -   message: String, [Error message]
 
 ```javascript
+// Example for /tag
 // Use jquery
 $.ajax({
     type: "POST",
@@ -69,41 +70,7 @@ $.ajax({
 });
 ```
 
-### /original
+### POST /original
 
-> Get image list with tag name
-
--   Method: POST
--   Path: [Domain]/original
--   Request: Object (JSON)
-    -   original: String, [Target original name]
--   Succeed Response: Object (JSON)
-    -   status: String, "SUCCEED"
-    -   data: Object (JSON),
-        -   active: Boolean, true
-        -   createdAt: Date, [Image created date]
-        -   id: ObjectId, [ImageId]
-        -   original: String, [Image original name]
-        -   size: Number, [Image size]
-        -   tags: String\[], [Image tag list] 
--   Failed Response: Object (JSON)
-    -   status: String, "FAILED"
-    -   error: Object (JSON)
-        -   code: Number: [Error code]
-        -   name: String, [Error name]
-        -   message: String, [Error message]
-
-```javascript
-// Use jquery
-$.ajax({
-    type: "POST",
-    url: targetUrl + "/original",
-    data: {
-        original: 'original'
-    },
-}).then(function (msg) {
-    // Do something
-}).catch(function (msg) {
-    // Handle something
-});
-```
+> Get image list with tag name  
+> DELETED! No longer supported
